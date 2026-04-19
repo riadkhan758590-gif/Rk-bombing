@@ -101,25 +101,25 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen w-full relative overflow-hidden grid-bg flex flex-col p-6">
+    <div className="min-h-screen lg:h-screen w-full relative overflow-x-hidden lg:overflow-hidden grid-bg flex flex-col p-4 lg:p-6">
       <div className="scanline" />
 
       {/* Header */}
-      <header className="flex justify-between items-center mb-6 cyber-border bg-black/40 p-4 rounded-lg">
+      <header className="flex flex-col sm:flex-row justify-between items-center mb-6 cyber-border bg-black/40 p-4 rounded-lg gap-4 sm:gap-0">
         <div className="flex items-center space-x-3">
           <div className="w-3 h-3 bg-[#00ff9d] rounded-full animate-pulse shadow-[0_0_10px_#00ff9d]" />
-          <h1 className="text-3xl font-black tracking-tighter glow-text uppercase">
-            RK BOMBING <span className="text-xs font-normal opacity-50 ml-2">V.4.0.2_STABLE</span>
+          <h1 className="text-xl sm:text-3xl font-black tracking-tighter glow-text uppercase">
+            RK BOMBING <span className="text-[10px] sm:text-xs font-normal opacity-50 ml-2">V.4.0.2_STABLE</span>
           </h1>
         </div>
-        <div className="flex space-x-6 text-[10px] font-bold uppercase tracking-widest hidden md:flex">
+        <div className="flex space-x-4 sm:space-x-6 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">
           <span>SYSTEM: ACTIVE</span>
-          <span>PING: 14MS</span>
+          <span className="hidden sm:inline">PING: 14MS</span>
           <span className="text-white opacity-80">DEVELOPED BY RK</span>
         </div>
       </header>
 
-      <main className="flex-1 grid grid-cols-12 gap-6 overflow-hidden">
+      <main className="flex-1 grid grid-cols-12 gap-6 lg:overflow-hidden min-h-0">
         {/* Left Column: Stats & Meta */}
         <div className="col-span-12 lg:col-span-3 flex flex-col space-y-4 overflow-hidden">
           <div className="cyber-border bg-black/60 p-4 rounded flex-1 overflow-hidden flex flex-col">
@@ -149,8 +149,8 @@ export default function App() {
         </div>
 
         {/* Center Column: Main Interface */}
-        <div className="col-span-12 lg:col-span-6 flex flex-col space-y-6 overflow-hidden">
-          <div className="cyber-border bg-black/80 p-8 rounded-xl flex-1 flex flex-col items-center justify-center relative overflow-hidden">
+        <div className="col-span-12 lg:col-span-6 flex flex-col space-y-6 lg:overflow-hidden">
+          <div className="cyber-border bg-black/80 p-6 lg:p-8 rounded-xl flex-1 flex flex-col items-center justify-center relative overflow-hidden min-h-[350px]">
              <div className="absolute top-2 right-4 text-[10px] opacity-30 tracking-[0.2em]">SECURE SHELL 256-BIT</div>
              
              <div className="w-full max-w-md space-y-6 z-20">
@@ -162,7 +162,7 @@ export default function App() {
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     onBlur={() => analyzeWithAI(phoneNumber)}
                     placeholder="+880 1XXX XXXXXX" 
-                    className="w-full bg-black/50 border border-[#00ff9d]/50 p-4 text-[#00ff9d] focus:outline-none focus:border-[#00ff9d] text-center text-xl tracking-widest"
+                    className="w-full bg-black/50 border border-[#00ff9d]/50 p-4 text-[#00ff9d] focus:outline-none focus:border-[#00ff9d] text-center text-lg lg:text-xl tracking-widest"
                   />
                </div>
                
@@ -185,7 +185,7 @@ export default function App() {
                <button 
                   onClick={handleBomb}
                   disabled={isBombing}
-                  className={`w-full font-bold py-4 rounded transition-all uppercase tracking-widest ${
+                  className={`w-full font-bold py-4 rounded transition-all uppercase tracking-widest text-xs lg:text-sm ${
                     isBombing 
                       ? "bg-[#00ff9d]/20 text-[#00ff9d]/50 cursor-not-allowed border border-[#00ff9d]/30" 
                       : "bg-[#00ff9d] text-black hover:bg-white hover:shadow-[0_0_20px_#fff]"
@@ -215,7 +215,7 @@ export default function App() {
         </div>
 
         {/* Right Column: Network & Actions */}
-        <div className="col-span-12 lg:col-span-3 space-y-4 flex flex-col overflow-hidden">
+        <div className="col-span-12 lg:col-span-3 space-y-4 flex flex-col lg:overflow-hidden">
           <div className="cyber-border bg-[#00ff9d]/5 p-4 rounded flex-1 flex flex-col">
             <h2 className="text-xs uppercase mb-4 text-center tracking-widest opacity-70">Network Flow</h2>
             <div className="space-y-3">

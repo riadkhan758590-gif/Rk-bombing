@@ -11,7 +11,7 @@
     @apply bg-[var(--color-cyber-dark)] text-[var(--color-cyber-green)] font-mono selection:bg-cyber-green/30 selection:text-white;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow-x: hidden;
   }
 
   ::-webkit-scrollbar {
